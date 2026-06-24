@@ -1,5 +1,5 @@
-name: build accounting backend
-run-name: build accounting backend
+name: build smtp-admin-ui
+run-name: build smtp-admin-ui
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
-    name: build accounting backend project
+    name: build smtp-admin-ui
     steps:
       # 1. Checkout the repository code
       - name: Code checkout
@@ -47,6 +47,7 @@ jobs:
           ECR_REPOSITORY: smtp-admin-ui
           IMAGE_TAG: 1.0.${{ github.run_number }}
         run: |
+          echo "current build $IMAGE_TAG"
           docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
           echo "Docker image pushed successfully!"
