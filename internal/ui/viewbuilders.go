@@ -59,7 +59,7 @@ func (s *SessionStore) NewViewCdUsers(errMsg string) ViewCdUsers {
 
 func (s *SessionStore) NewViewEditDomain(errMsg, name, domainID string, adding, catchAll bool, catchAllLogin string) ViewEditDomain {
 	return ViewEditDomain{
-		ViewHeader:    ViewHeader{Login: s.GetLogin(), Admin: s.IsAdmin(), Error: errMsg},
+		ViewHeader:    ViewHeader{Login: s.GetLogin(), Admin: s.IsAdmin(), Error: errMsg, Context: s.Context},
 		Name:          name,
 		DomainID:      domainID,
 		Adding:        adding,
